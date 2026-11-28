@@ -31,11 +31,11 @@ export default function Home() {
     }
   }, [hash]);
   return (
-    <div className="w-full">
-      <div className="sticky top-0 z-50 w-full bg-white">
+    <div className="flex h-screen min-h-0 w-full flex-col overflow-hidden">
+      <div className="sticky top-0 z-50 w-full flex-none bg-white">
         <Header />
       </div>
-      <section className="scroll-container relative mx-auto flex h-screen min-h-0 w-full flex-col overflow-y-auto bg-white">
+      <section className="scroll-container relative mx-auto flex min-h-0 w-full flex-1 flex-col overflow-y-auto bg-white">
         <section className="mx-auto mb-[24px] mt-[40px] grid h-screen grid-cols-1 gap-[40px] px-[16px] md:px-[40px] lg:max-w-[1152px] lg:grid-cols-[1fr_1.1fr] lg:px-0 lg:pt-[60px]">
           {/** first Column */}
           <div className=" ">
@@ -51,7 +51,7 @@ export default function Home() {
             </p>
             <div className="my-[28px] flex items-center  gap-5">
               <button
-                onClick={() => navigate("/register")}
+                onClick={() => navigate("/signup")}
                 className="flex h-[40px] items-center gap-3 rounded-[6px] bg-gold px-[20px] font-popins text-[14px] font-semibold text-strongNightGreen shadow-sm"
               >
                 Apply now <FaArrowRight size={20} />
@@ -588,10 +588,10 @@ export default function Home() {
           </section>
         </div>
 
-        <div className="w-full border-b border-borderGray">
+        <div className="w-full border-b border-borderGray bg-lightBlue/60">
           <section
             id="educators"
-            className=" mx-auto bg-white px-[16px] py-[56px] md:px-[24px] lg:max-w-[1152px] lg:px-0"
+            className=" mx-auto  px-[16px] py-[56px] md:px-[24px] lg:max-w-[1152px] lg:px-0"
           >
             <div className="flex flex-col items-center justify-center rounded-[6px] bg-nightGreen py-[48px]">
               <FaGraduationCap size={48} className="mx-auto text-gold" />

@@ -442,7 +442,7 @@ export default function Department() {
         </section>
         <section
           id="footer"
-          className="flex flex-col items-start py-[16px]"
+          className="flex flex-col items-start bg-white p-[16px]"
         >
           <div className="flex w-full items-start justify-between border-b pb-[8px]">
             <div className="flex w-fit items-center gap-2">

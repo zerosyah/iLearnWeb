@@ -4,13 +4,15 @@ import Header from "../components/Header";
 import { FaArrowLeft } from "react-icons/fa";
 import { IoCallOutline, IoLocateOutline, IoMailOutline } from "react-icons/io5";
 import { RiBookOpenLine } from "react-icons/ri";
+import { useNavigate } from "react-router-dom";
 export default function Contact() {
+  const navigate = useNavigate()
   return (
     <section className="flex h-screen min-h-0 w-full flex-col overflow-hidden bg-lightBlue/40">
       <Header />
       <section className="scroll-container relative mx-auto flex min-h-0 w-full flex-1 flex-col overflow-y-auto px-[16px] py-[40px] md:pt-[56px] lg:max-w-[1152px] lg:px-0 lg:pt-[64px]">
         <section className="mt-[10px]">
-          <div className="flex cursor-pointer items-center gap-2.5 leading-none">
+          <div onClick={()=>navigate("/#contact")} className="flex cursor-pointer items-center gap-2.5 leading-none">
             <FaArrowLeft size={16} />
             <p className="font-popins text-[14px] text-textGray">
               Back to home
@@ -97,42 +99,42 @@ export default function Contact() {
                     Mr John Doe
                   </h1>
                 </div>
-                <p className="text-wrap font-popins text-[12px] font-semibold text-gold">
-                  syahshezi3000@gmail.com
+                <p className="cursor-pointer text-wrap font-popins text-[12px] font-semibold text-gold hover:underline">
+                  principal@school.com
                 </p>
               </div>
               <div className="flex items-start gap-[12px] border-b border-borderGray md:items-center md:justify-between">
                 <div className="py-[16px]">
                   <h3 className="font-popins text-[12px] font-bold uppercase tracking-wider text-textGray">
-                    Principal
+                    Vice Principal
                   </h3>
                   <h1 className="mt-[4px] font-bebasNeue text-[20px] leading-none text-nightGreen">
-                    Mr John Doe
+                    Ms Jane Smith
                   </h1>
                 </div>
-                <p className="text-wrap font-popins text-[12px] font-semibold text-gold">
-                  syahshezi3000@gmail.com
+                <p className="cursor-pointer text-wrap font-popins text-[12px] font-semibold text-gold hover:underline">
+                  vice.principal@school.com
                 </p>
               </div>
-              <div className="flex items-start gap-[12px] border-b border-borderGray md:items-center md:justify-between">
+              <div className="flex items-start gap-[12px] md:items-center md:justify-between">
                 <div className="py-[16px]">
                   <h3 className="font-popins text-[12px] font-bold uppercase tracking-wider text-textGray">
-                    Principal
+                    Head of Department
                   </h3>
                   <h1 className="mt-[4px] font-bebasNeue text-[20px] leading-none text-nightGreen">
-                    Mr John Doe
+                    Mr Michael Johnson
                   </h1>
                 </div>
-                <p className="text-wrap font-popins text-[12px] font-semibold text-gold">
-                  syahshezi3000@gmail.com
+                <p className="cursor-pointer text-wrap font-popins text-[12px] font-semibold text-gold hover:underline">
+                  head.department@school.com
                 </p>
               </div>
             </div>
           </div>
         </section>
-        <div className="mt-[32px] w-fit rounded-[8px] border border-borderGray bg-white px-[12px] py-[6px] font-popins text-[14px] font-semibold ">
+        <button onClick={()=> navigate("/stuff")} className="mt-[32px] w-fit rounded-[8px] border border-borderGray bg-white px-[12px] py-[6px] font-popins text-[14px] font-semibold transition-all duration-300 ease-in-out hover:border-gold hover:text-gold">
           meet the staff
-        </div>
+        </button>
         <section
           id="footer"
           className="mt-[20px] flex flex-col items-start border border-borderGray bg-white p-[16px]"
