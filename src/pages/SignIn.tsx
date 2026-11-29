@@ -8,8 +8,9 @@ import {
   FaWhatsapp,
   FaUserPlus,
   FaHome,
+  FaChevronDown,
 } from "react-icons/fa";
-import { LiaChevronDownSolid } from "react-icons/lia";
+//import { LiaChevronDownSolid } from "react-icons/lia";
 import { useNavigate, Link } from "react-router-dom";
 import {
   signInStart,
@@ -123,49 +124,46 @@ function SignIn() {
     <main className="relative flex min-h-screen flex-col items-center justify-center">
       <div className="main"></div>
       <div className="z-10 hidden w-[700px] rounded-[10px] border bg-white/80 p-[10px] shadow-lg backdrop-blur-md md:flex">
-        <div className="trapzoid rounded-[5px] px-[10px]">
-          <div className="flex flex-row items-center justify-between py-[10px] ">
-            <span className="rounded-full font-popins text-[28px] font-bold text-white">
+        <div className="trapzoid rounded-[8px] px-[8px]">
+          <div className="flex items-center justify-between">
+            <h1 className="mt-2 font-bebasNeue text-[36px] leading-none tracking-wider text-nightGreen">
               iLearnWeb
-            </span>
-            <div className="flex flex-row gap-[10px] text-white">
-              <Button
-                size={"xs"}
-                className="rounded-full font-popins text-[18px]"
-                gradientDuoTone={"tealToLime"}
+            </h1>
+            <div className="flex items-center gap-[12px]">
+              <button
+                className="rounded-[8px] bg-gold px-[8px] py-[4px] font-popins text-[14px] font-bold  text-nightGreen shadow-sm shadow-ink"
                 onClick={() => navigate("/signup")}
                 //outline={true}
               >
                 Sign up
-              </Button>
-              <Button
-                size={"xs"}
-                className="rounded-full font-popins text-[18px]"
-                gradientDuoTone={"purpleToBlue"}
+              </button>
+              <button
+                className="rounded-[8px] bg-white px-[8px] py-[4px] font-popins text-[14px] font-bold  text-hoverGold shadow-sm shadow-ink"
                 onClick={() =>
                   navigate("/")
                 }
                 //outline={true}
               >
                 home
-              </Button>
+              </button>
             </div>
           </div>
         </div>
         <div className="flex w-[350px] flex-col items-center">
-          <div className="flex flex-row items-center justify-between gap-[100px] p-[10px]">
-            <h1 className="font-popins text-[20px] font-bold">Sompukwane</h1>
-            <span className="flex cursor-pointer flex-row items-center rounded-full border bg-blue-600 px-[10px] font-roboto text-[16px] font-semibold text-white">
-              Eng
-              <LiaChevronDownSolid size={18} className="ml-[5px]" />
-            </span>
-          </div>
-          <div className="mt-[20px] w-[280px] items-center justify-center text-center">
-            <div className="">
-              <h1 className="font-popins text-[28px] font-bold">Hi, Friend!</h1>
-              <p className="font-montserrat text-[16px]">Welcome to iLearnWeb</p>
+          <div className="mt-1.5 flex flex-row items-center justify-between gap-[100px]">
+            <h1 className="ml-4 font-popins text-[20px] font-bold leading-none">Sompukwane</h1>
+            <div className="flex cursor-pointer items-center gap-2 rounded-[8px] bg-nightGreen px-[8px] py-[4px] font-roboto text-[16px] font-semibold text-gold">
+              <div className="size-3 rounded-full bg-textGray"></div>
+              <p className="font-popins text-[14px]">eng</p>
+              <FaChevronDown size={18} className="" />
             </div>
-            <form onSubmit={handleSubmit} className="mt-[30px] flex flex-col items-center justify-center gap-4 ">
+          </div>
+          <div className="mt-[34px] w-[280px] items-center justify-center text-center">
+            <div className="">
+              <h1 className="font-popins text-[28px] font-bold leading-none text-ink">Hi, Friend!</h1>
+              <p className="mt-2 font-popins text-[14px] leading-none">Welcome to iLearnWeb</p>
+            </div>
+            <form onSubmit={handleSubmit} className="mt-[34px] flex flex-col items-center justify-center gap-[8px] ">
               <TextInput
                 id="Email"
                 type="email"
@@ -186,46 +184,43 @@ function SignIn() {
                 onChange={handleChange}
                 className="w-full items-center font-roboto text-[14px]"
               />
-              <div className="">
-                <hr className="relative top-[10px] z-0 w-[200px]" />
-                <p className="relative z-10 cursor-pointer font-roboto text-[14px] text-orange-600">
-                  Forgot password?
-                </p>
-              </div>
+              
+              <div className="flex w-full flex-col gap-[4px]">
+                <button className="mt-3 w-full rounded-[8px] border-2 border-borderGray bg-white py-[6px] font-popins text-[14px] font-semibold uppercase text-red-700 transition-all duration-300 ease-in-out hover:border-red-700">
+                Forgot Password
+              </button>
 
-              <Button
-                gradientDuoTone="pinkToOrange"
-                className="w-full font-popins text-[16px] font-semibold uppercase"
+              <button
+                className="w-full cursor-not-allowed rounded-[8px] border-2 border-borderGray bg-nightGreen py-[6px] font-popins text-[14px] font-semibold uppercase text-hoverGold transition-all duration-300 ease-in-out hover:border-hoverGold"
                 disabled={true}
                 //type="submit"
-                outline={true}
               >
                 {"Login with Google"}
-              </Button>
-              <Button
-                gradientDuoTone="tealToLime"
-                className="w-full font-popins text-[16px] font-semibold uppercase"
+              </button>
+              <button
+                className="w-full rounded-[8px] border-2 border-borderGray bg-gold py-[6px] font-popins text-[14px] font-semibold uppercase text-nightGreen transition-all duration-300 ease-in-out hover:border-nightGreen"
                 disabled={loading}
-                outline={false}
                 type="submit"
               >
                 {loading ? "Loading..." : "Sign In"}
-              </Button>
-              <p className="relative top-[-10px] text-xs">
+              </button>
+              </div>
+
+              <p className="font-popins text-[11px] font-medium text-textGray">
                 I don't have an account,{" "}
                 <Link to="/signup">
-                  <span className="cursor-pointer font-roboto text-[12px] text-blue-600">
+                  <span className="cursor-pointer font-popins text-[12px] font-semibold text-blue-600 underline">
                     Sign up
                   </span>
                 </Link>
               </p>
               {visible && (
-                <p className="relative top-[-10px] text-xs text-red-600 transition-all duration-300 ease-in-out">
+                <p className="relative mt-2 font-popins text-[14px] leading-none text-red-600 transition-all duration-300 ease-in-out">
                   {error.message}
                 </p>
               )}
             </form>
-            <div className="relative top-[10px] flex flex-row items-center justify-center gap-4">
+            <div className="relative mt-8 flex flex-row items-center justify-center gap-4">
               <FaFacebook
                 size={25}
                 className="cursor-pointer text-blue-600"
@@ -241,6 +236,8 @@ function SignIn() {
             </div>
           </div>
         </div>
+
+        {/** mobile log in */}
       </div>
       <div className="absolute flex flex-col gap-[10px] rounded-[10px] border bg-white/60 p-[10px] text-center shadow-md backdrop-blur-md md:hidden">
         <div className="size-[80px] self-center rounded-full bg-red-700">
