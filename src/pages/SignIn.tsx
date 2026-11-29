@@ -239,7 +239,7 @@ function SignIn() {
 
         {/** mobile log in */}
       </div>
-      <div className="absolute flex flex-col gap-[10px] rounded-[10px] border bg-white/60 p-[10px] text-center shadow-md backdrop-blur-md md:hidden">
+      <div className="absolute w-[90%] flex flex-col gap-[10px] rounded-[10px] border bg-white/60 p-[10px] text-center shadow-md backdrop-blur-md md:hidden">
         <div className="size-[80px] self-center rounded-full bg-red-700">
           <img
             src={Icon}
@@ -260,7 +260,7 @@ function SignIn() {
           <p className="absolute bottom-[-10px] text-center font-pacifico text-[12px]">learning made easy</p>
         </div>
         <div className="">
-          <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+          <form className="flex flex-col gap-[8px]" onSubmit={handleSubmit}>
             <TextInput
               id="Email"
               type="email"
@@ -283,34 +283,32 @@ function SignIn() {
               className="w-full font-popins text-[16px] font-semibold uppercase"
             />
 
-            <div className="flex w-full flex-col items-center justify-center self-center text-center">
-              <Button
-                gradientDuoTone="tealToLime"
-                className="w-full uppercase"
+            <div className="flex w-full flex-col gap-[4px]">
+                <button className="mt-3 w-full rounded-[8px] border-2 border-borderGray bg-white py-[6px] font-popins text-[14px] font-semibold uppercase text-red-700 transition-all duration-300 ease-in-out hover:border-red-700">
+                Forgot Password
+              </button>
+
+              <button
+                className="w-full cursor-not-allowed rounded-[8px] border-2 border-borderGray bg-nightGreen py-[6px] font-popins text-[14px] font-semibold uppercase text-hoverGold transition-all duration-300 ease-in-out hover:border-hoverGold"
+                disabled={true}
+                //type="submit"
+              >
+                {"Login with Google"}
+              </button>
+              <button
+                className="w-full rounded-[8px] border-2 border-borderGray bg-gold py-[6px] font-popins text-[14px] font-semibold uppercase text-nightGreen transition-all duration-300 ease-in-out hover:border-nightGreen"
                 disabled={loading}
                 type="submit"
               >
-                {"Continue with Google"}
-              </Button>
-              <p className="pt-[10px] font-roboto text-[14px] font-semibold text-orange-600 ">
-                forgot password
-              </p>
-            </div>
-            <Button
-              gradientDuoTone="pinkToOrange"
-              className="uppercase"
-              disabled={loading}
-              type="submit"
-              outline={true}
-            >
-              {loading ? "Loading..." : "Sign In"}
-            </Button>
+                {loading ? "Loading..." : "Sign In"}
+              </button>
+              </div>
             {visible && (
               <p className="relative top-[10px] text-xs text-red-600 transition-all duration-300 ease-in-out">
                 {error.message}
               </p>
             )}
-            <div className="relative top-[10px] flex flex-row items-center justify-center gap-4">
+            <div className="relative mt-6 flex flex-row items-center justify-center gap-4 transition-all duration-300 ease-in-out">
               <FaFacebook
                 size={25}
                 className="cursor-pointer text-blue-600"
