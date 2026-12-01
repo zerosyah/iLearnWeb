@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { TextInput, Button } from "flowbite-react";
+import { TextInput } from "flowbite-react";
 import { HiMail, HiLockClosed } from "react-icons/hi";
 import {
   FaFacebook,
@@ -239,7 +239,7 @@ function SignIn() {
 
         {/** mobile log in */}
       </div>
-      <div className="absolute w-[90%] flex flex-col gap-[10px] rounded-[10px] border bg-white/60 p-[10px] text-center shadow-md backdrop-blur-md md:hidden">
+      <div className="absolute flex w-[90%] flex-col gap-[10px] rounded-[10px] border bg-white/60 p-[10px] text-center shadow-md backdrop-blur-md md:hidden">
         <div className="size-[80px] self-center rounded-full bg-red-700">
           <img
             src={Icon}
