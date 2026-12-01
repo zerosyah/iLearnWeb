@@ -11,7 +11,11 @@ import { FaIdBadge, FaLock, FaPhone, FaUser } from "react-icons/fa6";
 import { IoMail } from "react-icons/io5";
 
 function SignUp() {
-  const [formData, setFormData] = useState<object>({});
+  const [formData, setFormData] = useState<Record<string, string>>({
+    Password: "",
+    ConfirmPassword: "",
+  });
+  const [confirmPassword, setConfirmPassword] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<boolean>(false);
   const [message, setMessage] = useState<string>("");
@@ -33,6 +37,11 @@ function SignUp() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      if (formData.Password !== confirmPassword) {
+        setError(true);
+        setMessage("Passwords do not match");
+        return;
+      }
       setLoading(true);
       setError(false);
       const res = await fetch(
@@ -236,7 +245,7 @@ function SignUp() {
                 <input
                   type="number"
                   required
-                  id="PhoneNumber"
+                  id="Phone"
                   className="h-[44px] w-full rounded-[8px] border-borderGray pl-[33px] font-popins text-[16px] text-textGray shadow-sm shadow-borderGray"
                   placeholder="PhoneNumber"
                   onChange={handleChange}
@@ -284,7 +293,7 @@ function SignUp() {
                     id="ConfirmPassword"
                     className="h-[44px] w-full rounded-[8px] border-borderGray pl-[33px] font-popins text-[16px] text-textGray shadow-sm shadow-borderGray"
                     placeholder="Confirm Password"
-                    onChange={handleChange}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
                   />
                   <FaLock
                     size={18}
@@ -298,7 +307,7 @@ function SignUp() {
                 disabled={loading}
                 className="h-[40px] w-full rounded-[8px] bg-gold font-popins text-[18px] font-bold text-ink transition-all duration-300 ease-in-out hover:bg-hoverGold"
               >
-                Create Account
+                {loading ? "Creating..." : "Create Account"}
               </button>
               {error && (
                 <div className="font-popins text-[12px] text-red-700">
