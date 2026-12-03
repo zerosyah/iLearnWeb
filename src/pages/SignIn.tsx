@@ -39,7 +39,11 @@ function SignIn() {
   //console.log(currentUser);
   useEffect(() => {
     if (currentUser) {
-      navigate("/dashboard?tab=dash");
+      if (!currentUser.IsComplete && currentUser.Role !== "admin") {
+        navigate("/register");
+      } else {
+        navigate("/dashboard?tab=dash");
+      }
     }
   }, [currentUser, navigate]);
   // onchange event handler
@@ -96,7 +100,11 @@ function SignIn() {
         
         if (!data.user.IsComplete && data.user.Role != "admin") {
           // navigate to user info form
+          console.log("navigating");
+          
           return navigate("/register");
+          
+          
         }
         
         // navigate to admin dashbord

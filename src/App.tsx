@@ -32,9 +32,7 @@ function App() {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/about" element={<About />} />
         <Route path="/search" element={<Search />} />
-        <Route element={<PrivateRoute/>}>
-          <Route path="/register" element={<FormalForm />} />
-        </Route>
+        <Route path="/register" element={<FormalForm />} />
         <Route element={<PrivateRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
         </Route>

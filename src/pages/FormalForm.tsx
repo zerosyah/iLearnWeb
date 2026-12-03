@@ -9,9 +9,10 @@ import { useNavigate } from "react-router-dom";
 import FormTextInput from "../components/FormTextInput";
 import MultiTextInput from "../components/MultiTextInput";
 import MuiSelect from "../components/MuiSelect";
+import { RootState } from "../redux/store";
 
 export default function FormalForm() {
-  const { currentUser } = useSelector((state: any) => state.user);
+  const { currentUser } = useSelector((state: RootState) => state.user);
   const [formData, setFormData] = useState({
     GradeAppliedFor: "",
     BirthDate: new Date(),
@@ -21,20 +22,18 @@ export default function FormalForm() {
     HasDisabilities: false,
     HasSpecialNeeds: false,
     HasMedicalAid: false,
-    _id: currentUser.ID,
-    FirstName: currentUser.FirstName,
-    LastName: currentUser.LastName,
-    Email: currentUser.Email,
-    Phone: currentUser.Phone,
-    IdNumber: currentUser.IdNumber,
+    _id: (currentUser as { ID: string} | null)?.ID,
+    FirstName: (currentUser as { FirstName: string} | null)?.FirstName,
+    LastName: (currentUser as { LastName: string} | null)?.LastName,
+    Email: (currentUser as { Email: string} | null)?.Email,
+    Phone: (currentUser as { Phone: string} | null)?.Phone,
+    IdNumber: (currentUser as { IdNumber: string} | null)?.IdNumber,
     Gender: "",
     Race: "",
   });
 
  // const [selectedDate, setSelectedDate] = useState("");
-  // @ts-ignore
   const [error, setError] = useState(false);
-  // @ts-ignore
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [message, setMessage] = useState("");
@@ -49,7 +48,7 @@ export default function FormalForm() {
   //console.log(currentUser.ID);
   //console.log(selectedDate);
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       setLoading(true);
@@ -89,12 +88,12 @@ export default function FormalForm() {
     }
   };
 
-  console.log(formData);
+  console.log(currentUser);
   
   //const [stream, setStream] = useState("");
   return (
-    <main className="flex w-full flex-col gap-4 p-4">
-      <form onSubmit={handleSubmit} className="form flex w-full flex-col gap-4 rounded-lg border-2 p-2">
+    <main className="flex h-screen w-full flex-col gap-4 overflow-y-auto p-4">
+      <form onSubmit={handleSubmit} className="flex w-full flex-col gap-4 rounded-lg border-2 p-2">
         <div className="rounded-lg border-2 bg-gray-500/40 p-2 text-lg font-bold uppercase shadow-lg shadow-black">
           <h1>Student Information</h1>
         </div>
@@ -104,7 +103,7 @@ export default function FormalForm() {
             id="FirstName"
             handleChange={handleChange}
             disabled={true}
-            value={currentUser.FirstName}
+            value={(currentUser as { FirstName: string} | null)?.FirstName}
             type={"text"}
           />
           <FormTextInput
@@ -112,16 +111,16 @@ export default function FormalForm() {
             id="LastName"
             handleChange={handleChange}
             disabled={true}
-            value={currentUser.LastName}
+            value={(currentUser as { LastName: string} | null)?.LastName}
             type={"text"}
           />
-          <FormTextInput label="Email" id="Email" handleChange={handleChange} disabled={true} value={currentUser.Email} type={"email"} />
+          <FormTextInput label="Email" id="Email" handleChange={handleChange} disabled={true} value={(currentUser as { Email: string} | null)?.Email} type={"email"} />
           <FormTextInput
             label="Phone Number"
             id="PhoneNumber"
             handleChange={handleChange}
             disabled={true}
-            value={currentUser.Phone}
+            value={(currentUser as { Phone: string} | null)?.Phone}
             type={"number"}
           />
           <FormTextInput
@@ -129,12 +128,12 @@ export default function FormalForm() {
             id="IdNumber"
             handleChange={handleChange}
             disabled={true}
-            value={currentUser.IdNumber}
+            value={(currentUser as { IdNumber: string} | null)?.IdNumber}
             type={"number"}
           />
-          <MuiSelect labelId="Gender" id="Gender" label="Gender" options={["Male", "Female"]} onChange={(data: any)=> setFormData({...formData, Gender: data.target.value})} />
+          <MuiSelect labelId="Gender" id="Gender" label="Gender" options={["Male", "Female"]} onChange={(data: React.ChangeEvent<HTMLSelectElement>)=> setFormData({...formData, Gender: data.target.value})} />
 
-          <MuiSelect labelId="Race" id="Race" label="Race" options={["White", "Black", "Coloured", "Indian", "Asian"]} onChange={(data: any)=> setFormData({...formData, Race: data.target.value})} />
+          <MuiSelect labelId="Race" id="Race" label="Race" options={["White", "Black", "Coloured", "Indian", "Asian"]} onChange={(data: React.ChangeEvent<HTMLSelectElement>)=> setFormData({...formData, Race: data.target.value})} />
           <Datepicker
             onSelectedDateChanged={(date) =>
               setFormData({ ...formData, BirthDate: date })
@@ -287,7 +286,7 @@ export default function FormalForm() {
           />
 
           <Select
-            onChange={(e: any) =>
+            onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
               setFormData({
                 ...formData,
                 IsRepeating: e.target.value === "true" ? true : false,
@@ -313,7 +312,7 @@ export default function FormalForm() {
         </div>
         <section className="mt-2 flex w-full flex-wrap gap-4 rounded-lg border p-2">
           <Select
-            onChange={(e: any) =>
+            onChange={(e) =>
               setFormData({
                 ...formData,
                 HasMedicalConditions: e.target.value === "true" ? true : false,
@@ -335,7 +334,7 @@ export default function FormalForm() {
           )}
 
           <Select
-            onChange={(e: any) =>
+            onChange={(e) =>
               setFormData({
                 ...formData,
                 HasAllergies: e.target.value === "true" ? true : false,
@@ -357,7 +356,7 @@ export default function FormalForm() {
           )}
 
           <Select
-            onChange={(e: any) =>
+            onChange={(e) =>
               setFormData({
                 ...formData,
                 HasDisabilities: e.target.value === "true" ? true : false,
@@ -379,7 +378,7 @@ export default function FormalForm() {
           )}
 
           <Select
-            onChange={(e: any) =>
+            onChange={(e) =>
               setFormData({
                 ...formData,
                 HasSpecialNeeds: e.target.value === "true" ? true : false,
@@ -393,7 +392,7 @@ export default function FormalForm() {
           </Select>
 
           <Select
-            onChange={(e: any) =>
+            onChange={(e) =>
               setFormData({
                 ...formData,
                 HasMedicalAid: e.target.value === "true" ? true : false,

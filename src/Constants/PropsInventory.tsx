@@ -54,6 +54,7 @@ export type UserProps = {
         Email: string;
         FirstName: string;
         LastName: string;
+        IsComplete: boolean;
     }
     error: {message: string};
     loading: boolean;
